@@ -184,7 +184,6 @@ if (count($errors) > 0) {
 
 echo "</div></main>";
 include("footer.inc");
-
 if ($conn) {
     mysqli_close($conn);
 }
