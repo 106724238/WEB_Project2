@@ -1,25 +1,23 @@
-<!-- AI used to generate logo of this page -->
+<?php
+$page_title = 'About Us | EdTech';
+$page_description = 'Learn about EdTech, the educational technology company making learning accessible to everyone.';
+$stylesheet = 'stylesabout.css';
+$active_page = 'about';
+$logo_path = 'images/logo.jpg';
+$show_brand = false;
+require __DIR__ . '/settings.php';
+$members = null;
+$member_query_error = false;
+if ($conn instanceof mysqli) {
+    $members = $conn->query('SELECT name, student_id, contribution, quote_vi, quote_en FROM members ORDER BY id');
+    $member_query_error = ($members === false);
+}
+?>
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Learn about EdTech, the educational technology company making learning accessible to everyone.">
-  <title>About Us | EdTech</title>
-  <link rel="stylesheet" href="styles/stylesabout.css">
-</head>
+<?php require __DIR__ . '/includes/head.php'; ?>
 <body>
-<div class="header">
-        <div class="ok">
-            <img id="logo" src="images/logo.jpg" alt="EdTech logo" width="65">
-            <nav>
-                <div class="menu"><a href="index.php"><strong>MENU</strong></a></div>
-                <div class="menu"><a href="jobs.php"><strong>JOBS</strong></a></div>
-                <div class="menu"><a href="apply.php"><strong>APPLY</strong></a></div>
-                <div class="menu"><a href="about.php"><strong>ABOUT</strong></a></div>
-            </nav>
-        </div> 
-</div>
+<?php require __DIR__ . '/includes/header.php'; ?>
 <main>
   <h1>About EdTech</h1>
   <p class="slogan">Making Education Accessible to Everyone</p>
@@ -57,35 +55,27 @@
     </section>
     <section>
       <h2>Member Contributions and Quotes</h2>
+      <?php if (!$conn): ?>
+        
+      <?php elseif ($member_query_error): ?>
+        
+      <?php elseif ($members->num_rows === 0): ?>
+      
+      <?php else: ?>  
       <dl>
-        <dt>Vũ Nhật Minh <span class="student-id">ID: 106234601 (SWH03537)</span></dt>
-        <dd>Contribution: Jira, Home page, shared CSS, jobs.html.</dd>
+        <?php while ($member = $members->fetch_assoc()): ?>
+        <dt>
+          <?= htmlspecialchars($member['name'], ENT_QUOTES, 'UTF-8') ?>
+          <span class="student-id">ID: <?= htmlspecialchars($member['student_id'], ENT_QUOTES, 'UTF-8') ?></span>
+        </dt>
+        <dd>Contribution: <?= htmlspecialchars($member['contribution'], ENT_QUOTES, 'UTF-8') ?></dd>
         <dd>
-          Quote: <q lang="vi">Chuyen gi den roi se den</q><br>
-          English translation: <q>What will be will be</q>
+          Quote: <q lang="vi"><?= htmlspecialchars($member['quote_vi'], ENT_QUOTES, 'UTF-8') ?></q><br>
+          English translation: <q><?= htmlspecialchars($member['quote_en'], ENT_QUOTES, 'UTF-8') ?></q>
         </dd>
-
-        <dt>Nguyễn Duy Bảo Minh <span class="student-id">ID: 106722083 (SWH03603)</span></dt>
-        <dd>Contribution: Home page, shared CSS, index.html.</dd>
-        <dd>
-          Quote: <q lang="vi">Tien la tat ca</q><br>
-          English translation: <q>Money is everything</q>
-        </dd>
-
-        <dt>Lê Sỹ An <span class="student-id">ID: 105545344 (SWH02434)</span></dt>
-        <dd>Contribution: Home page, shared CSS, apply.html.</dd>
-        <dd>
-          Quote: <q lang="vi">La con gai that tuyet</q><br>
-          English translation: <q>Happy to be a woman</q>
-        </dd>
-
-        <dt>Phùng Vương Nguyệt Linh <span class="student-id">ID: 106724238 (SWH03940)</span></dt>
-        <dd>Contribution: Home page, shared CSS, about.html.</dd>
-        <dd>
-          Quote: <q lang="vi">Moi nguoi deu bat dau tu dau do</q><br>
-          English translation: <q>Everyone starts somewhere</q>
-        </dd>
+        <?php endwhile; ?>
       </dl>
+      <?php endif; ?>
     </section>
     <section>
       <h2>Fun Facts</h2>
@@ -130,5 +120,13 @@
 <footer>
     <p>&copy; 2026 EdTech</p>
 </footer>
+</body>
+</html>
+</main>
+<?php
+$footer_text = 'EdTech';
+$show_footer_links = false;
+require __DIR__ . '/includes/footer.php';
+?>
 </body>
 </html>
