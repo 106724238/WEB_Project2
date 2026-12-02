@@ -21,8 +21,7 @@
       </nav>
     </div>
 
-    <h1><span style="color: #007bff;">Ed</span><strong>Tech</strong></h1>
-    <h2>Making Education Accessible to Everyone.</h2>
+
   </header>
 
   <main>

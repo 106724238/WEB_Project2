@@ -2,6 +2,8 @@
         </div>
             <h1><span style="color: #007bff;">Ed</span><span style="color: #000000; font-weight: bold;">Tech</span></h1>
             <h2>Making education accessible to everyone.</h2>
+
+            <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
     </div>
 
     <div id="diff">
@@ -110,7 +112,7 @@
 
         <div class="jobs">
             <h1 class="blue">Search for a Job</h1>
-            <form action="jobs.php" method="get">
+            <form action="jobs.html" method="get">
                 <label for="search">Job title or job code:</label>
                 <input type="text" id="search" name="search" class="search-input">
                 <input type="submit" value="Search">
@@ -119,3 +121,4 @@
         <br>
 
 <?php include("footer.inc");?>
+

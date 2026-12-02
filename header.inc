@@ -12,6 +12,7 @@
         <div class="ok">
             <img id="logo" src="images/logo.jpg" alt="EdTech logo" width="65">
             <nav>
+                <div class="menu"><a href="login.php"><strong>LOGIN</strong></a></div>
                 <div class="menu"><a href="index.php"><strong>MENU</strong></a></div>
                 <div class="menu"><a href="jobs.php"><strong>JOBS</strong></a></div>
                 <div class="menu"><a href="apply.php"><strong>APPLY</strong></a></div>
