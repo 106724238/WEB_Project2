@@ -1,3 +1,47 @@
+<?php
+require_once __DIR__ . '/settings.php';
+
+mysqli_report(MYSQLI_REPORT_OFF);
+$jobs = [];
+$jobs_error = '';
+$selected_jobref = isset($_GET['jobref']) && is_string($_GET['jobref'])
+    ? trim($_GET['jobref'])
+    : '';
+
+$conn = @mysqli_connect($host, $user, $pwd, $sql_db);
+if (!$conn) {
+    $jobs_error = '';
+} else {
+    mysqli_set_charset($conn, 'utf8mb4');
+    $result = mysqli_query($conn, 'SELECT job_ref, title FROM jobs ORDER BY title');
+    if (!$result) {
+        $jobs_error = '';
+    } else {
+        while ($job = mysqli_fetch_assoc($result)) {
+            $jobs[] = $job;
+        }
+        mysqli_free_result($result);
+    }
+    mysqli_close($conn);
+}
+
+if (count($jobs) === 0 && $jobs_error === '') {
+    $jobs = [
+        ['job_ref' => 'EDU01', 'title' => 'Junior Web Developer'],
+        ['job_ref' => 'EDU02', 'title' => 'Learning Content Assistant'],
+        ['job_ref' => 'EDU03', 'title' => 'Digital Marketing Specialist'],
+        ['job_ref' => 'EDU04', 'title' => 'Education Account Executive'],
+        ['job_ref' => 'EDU05', 'title' => 'HR Coordinator'],
+        ['job_ref' => 'EDU06', 'title' => 'Financial Analyst'],
+        ['job_ref' => 'EDU07', 'title' => 'Student Support Agent'],
+        ['job_ref' => 'EDU08', 'title' => 'Education Platform Coordinator'],
+        ['job_ref' => 'EDU09', 'title' => 'Learning Experience Researcher'],
+        ['job_ref' => 'EDU10', 'title' => 'UI/UX Designer'],
+        ['job_ref' => 'NW102', 'title' => 'Network Administrator'],
+        ['job_ref' => 'WD101', 'title' => 'Web Developer'],
+    ];
+}
+?>
 <!-- AI used to generate logo of this page -->
 <!DOCTYPE html>
 <html lang="en">
@@ -6,18 +50,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Apply</title>
     <link rel="stylesheet" href="styles/apply.css">
+    <link rel="stylesheet" href="styles/nav.css">
 </head>
 <body id="trang">
     <div class="header">
         <div class="ok">
-            <img id="logo" src="images/logo.jpg" alt="EdTech logo" width="65">
-            <nav>
-                <div class="menu"><a href="login.php"><strong>LOGIN</strong></a></div>
-                <div class="menu"><a href="index.php"><strong>MENU</strong></a></div>
-                <div class="menu"><a href="jobs.php"><strong>JOBS</strong></a></div>
-                <div class="menu"><a href="apply.php"><strong>APPLY</strong></a></div>
-                <div class="menu"><a href="about.php"><strong>ABOUT</strong></a></div>
-            </nav>
+            <a class="brand" href="index.php" aria-label="EdTech home">
+                <img id="logo" src="images/logo.jpg" alt="EdTech" width="65">
+            </a>
+            <?php require __DIR__ . '/nav.inc'; ?>
         </div>
     </div>
 
@@ -27,8 +68,24 @@
         <form action="process_eoi.php" method="post" novalidate>
 
             <label for="jobref">Job Reference Number:</label>
-            <input type="text" id="jobref" name="jobref"
-                   placeholder="Enter exactly 5 alphanumeric characters">
+            <select id="jobref" name="jobref" required>
+                <option value="">Select a job</option>
+                <?php foreach ($jobs as $job): ?>
+                    <?php
+                    $job_ref = htmlspecialchars($job['job_ref'], ENT_QUOTES, 'UTF-8');
+                    $job_title = htmlspecialchars($job['title'], ENT_QUOTES, 'UTF-8');
+                    $selected = $job['job_ref'] === $selected_jobref ? ' selected' : '';
+                    ?>
+                    <option value="<?= $job_ref ?>"<?= $selected ?>>
+                        <?= $job_ref ?> - <?= $job_title ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+            <?php if ($jobs_error !== ''): ?>
+                <p role="alert"><?= htmlspecialchars($jobs_error, ENT_QUOTES, 'UTF-8') ?></p>
+            <?php elseif (count($jobs) === 0): ?>
+                <p>No jobs are currently available.</p>
+            <?php endif; ?>
             <br><br>
 
             <label for="firstname">First Name:</label>

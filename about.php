@@ -30,11 +30,14 @@ if ($conn) {
           content="<?= htmlspecialchars($page_description, ENT_QUOTES, 'UTF-8') ?>">
     <title><?= htmlspecialchars($page_title, ENT_QUOTES, 'UTF-8') ?></title>
     <link rel="stylesheet" href="styles/stylesabout.css">
+    <link rel="stylesheet" href="styles/nav.css">
 </head>
 <body>
 <div class="header">
     <div class="ok">
-        <img id="logo" src="images/logo.jpg" alt="EdTech logo" width="65">
+        <a class="brand" href="index.php" aria-label="EdTech home">
+            <img id="logo" src="images/logo.jpg" alt="EdTech" width="65">
+        </a>
         <?php require __DIR__ . '/nav.inc'; ?>
     </div>
 </div>

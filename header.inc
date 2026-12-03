@@ -6,16 +6,13 @@
     <title>EdTech - Home</title>
     <link rel="stylesheet" href="styles/home.css">
     <link rel="stylesheet" href="styles/manage.css">
+    <link rel="stylesheet" href="styles/nav.css">
 </head>
 
 <body id="trang">
     <div class="header">
         <div class="ok">
-            <img id="logo" src="images/logo.jpg" alt="EdTech logo" width="65">
-            <nav>
-                <div class="menu"><a href="login.php"><strong>LOGIN</strong></a></div>
-                <div class="menu"><a href="index.php"><strong>MENU</strong></a></div>
-                <div class="menu"><a href="jobs.php"><strong>JOBS</strong></a></div>
-                <div class="menu"><a href="apply.php"><strong>APPLY</strong></a></div>
-                <div class="menu"><a href="about.php"><strong>ABOUT</strong></a></div>
-            </nav>
+            <a class="brand" href="index.php" aria-label="EdTech home">
+                <img id="logo" src="images/logo.jpg" alt="EdTech" width="65">
+            </a>
+            <?php require __DIR__ . '/nav.inc'; ?>

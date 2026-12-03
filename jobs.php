@@ -5,21 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jobs | EdTech</title>
   <link rel="stylesheet" href="styles/styles.css">
+  <link rel="stylesheet" href="styles/nav.css">
 </head>
 <body>
   <header class="header">
     <div class="ok">
-      <a href="index.php" aria-label="EdTech home">
-        <img id="logo" src="images/edtechlogo.jpg" alt="EdTech logo" width="65">
+      <a class="brand" href="index.php" aria-label="EdTech home">
+        <img id="logo" src="images/logo.jpg" alt="EdTech" width="65">
       </a>
 
-      <nav aria-label="Main navigation">
-        <div class="menu"><a href="login.php"><strong>LOGIN</strong></a></div>
-        <div class="menu"><a href="index.php"><strong>MENU</strong></a></div>
-        <div class="menu"><a href="jobs.php" aria-current="page"><strong>JOBS</strong></a></div>
-        <div class="menu"><a href="apply.php"><strong>APPLY</strong></a></div>
-        <div class="menu"><a href="about.php"><strong>ABOUT</strong></a></div>
-      </nav>
+      <?php require __DIR__ . '/nav.inc'; ?>
     </div>
 
 
@@ -130,7 +125,7 @@
           <li>Interest in accessible, user-friendly websites.</li>
           <li>Good communication and problem-solving skills.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Junior Web Developer">Apply for this job</a>
+        <a href="apply.php?jobref=EDU01" aria-label="Apply for Junior Web Developer">Apply for this job</a>
       </article>
 
       <article class="job" id="edu02">
@@ -148,7 +143,7 @@
           <li>Interest in education and online learning.</li>
           <li>Good organisation and teamwork skills.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Learning Content Assistant">Apply for this job</a>
+        <a href="apply.php?jobref=EDU02" aria-label="Apply for Learning Content Assistant">Apply for this job</a>
       </article>
 
       <article class="job" id="edu03">
@@ -166,7 +161,7 @@
           <li>Clear writing and creative thinking skills.</li>
           <li>Ability to work well with a team.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Digital Marketing Specialist">Apply for this job</a>
+        <a href="apply.php?jobref=EDU03" aria-label="Apply for Digital Marketing Specialist">Apply for this job</a>
       </article>
 
       <article class="job" id="edu04">
@@ -184,7 +179,7 @@
           <li>Interest in education technology.</li>
           <li>Confidence presenting information to others.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Education Account Executive">Apply for this job</a>
+        <a href="apply.php?jobref=EDU04" aria-label="Apply for Education Account Executive">Apply for this job</a>
       </article>
 
       <article class="job" id="edu05">
@@ -202,7 +197,7 @@
           <li>Respect for privacy and confidential information.</li>
           <li>Helpful, reliable approach to teamwork.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for HR Coordinator">Apply for this job</a>
+        <a href="apply.php?jobref=EDU05" aria-label="Apply for HR Coordinator">Apply for this job</a>
       </article>
 
       <article class="job" id="edu06">
@@ -220,7 +215,7 @@
           <li>Comfort working with spreadsheets and data.</li>
           <li>Responsible handling of confidential information.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Financial Analyst">Apply for this job</a>
+        <a href="apply.php?jobref=EDU06" aria-label="Apply for Financial Analyst">Apply for this job</a>
       </article>
 
       <article class="job" id="edu07">
@@ -238,7 +233,7 @@
           <li>Basic confidence using websites and computers.</li>
           <li>Good problem-solving and listening skills.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Student Support Agent">Apply for this job</a>
+        <a href="apply.php?jobref=EDU07" aria-label="Apply for Student Support Agent">Apply for this job</a>
       </article>
 
       <article class="job" id="edu08">
@@ -256,7 +251,7 @@
           <li>Clear communication and teamwork.</li>
           <li>Interest in online education platforms.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Education Platform Coordinator">Apply for this job</a>
+        <a href="apply.php?jobref=EDU08" aria-label="Apply for Education Platform Coordinator">Apply for this job</a>
       </article>
 
       <article class="job" id="edu09">
@@ -274,7 +269,7 @@
           <li>Good listening, writing, and analysis skills.</li>
           <li>Careful and respectful approach to gathering feedback.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for Learning Experience Researcher">Apply for this job</a>
+        <a href="apply.php?jobref=EDU09" aria-label="Apply for Learning Experience Researcher">Apply for this job</a>
       </article>
 
       <article class="job" id="edu10">
@@ -292,7 +287,7 @@
           <li>Attention to accessibility and ease of use.</li>
           <li>Good communication and creative problem-solving skills.</li>
         </ul>
-        <a href="apply.php" aria-label="Apply for UI/UX Designer">Apply for this job</a>
+        <a href="apply.php?jobref=EDU10" aria-label="Apply for UI/UX Designer">Apply for this job</a>
       </article>
     </section>
   </main>
