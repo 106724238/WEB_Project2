@@ -40,10 +40,10 @@ CREATE TABLE `about` (
 --
 
 INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `project1_contribution`, `project2_contribution`) VALUES
-(1, '000000001', 'Vũ Nhật Minh\r\n', 'Wrote index page.', 'PHP includes and settings.'),
-(2, '000000002', 'Phùng Vương Nguyệt Linh', 'Wrote apply page.', 'EOI table and process_eoi.php.'),
-(3, '000000003', 'Nguyễn Duy Bảo Minh', 'Wrote enhancements page.', 'manage.php and login.'),
-(4, '000000004', 'Lê Sỹ An', 'Wrote jobs and about pages.', 'jobs.php, search, about.php.');
+(1, '106234601', 'Vũ Nhật Minh\r\n', 'Wrote index page.', 'PHP includes and settings.'),
+(2, '106724238', 'Phùng Vương Nguyệt Linh', 'Wrote apply page.', 'EOI table and process_eoi.php.'),
+(3, '106722083', 'Nguyễn Duy Bảo Minh', 'Wrote enhancements page.', 'manage.php and login.'),
+(4, '105545344', 'Lê Sỹ An', 'Wrote jobs and about pages.', 'jobs.php, search, about.php.');;
 
 -- --------------------------------------------------------
 
