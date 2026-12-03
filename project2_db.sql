@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 02:15 PM
+-- Generation Time: Dec 03, 2026 at 03:04 PM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -41,9 +41,9 @@ CREATE TABLE `about` (
 
 INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `project1_contribution`, `project2_contribution`) VALUES
 (1, '106234601', 'Vũ Nhật Minh\r\n', 'Wrote index page.', 'PHP includes and settings.'),
-(2, '106724238', 'Phùng Vương Nguyệt Linh', 'Wrote apply page.', 'EOI table and process_eoi.php.'),
+(2, '106724238', 'Phùng Vương Nguyệt Linh', 'Wrote apply page.', 'EOI table and process_eoi.php, about.php, apply.php'),
 (3, '106722083', 'Nguyễn Duy Bảo Minh', 'Wrote enhancements page.', 'manage.php and login.'),
-(4, '105545344', 'Lê Sỹ An', 'Wrote jobs and about pages.', 'jobs.php, search, about.php.');;
+(4, '105545344', 'Lê Sỹ An', 'Wrote jobs and about pages.', 'jobs.php, search.');
 
 -- --------------------------------------------------------
 
