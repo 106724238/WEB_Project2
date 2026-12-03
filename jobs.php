@@ -14,6 +14,7 @@
       </a>
 
       <nav aria-label="Main navigation">
+        <div class="menu"><a href="login.php"><strong>LOGIN</strong></a></div>
         <div class="menu"><a href="index.php"><strong>MENU</strong></a></div>
         <div class="menu"><a href="jobs.php" aria-current="page"><strong>JOBS</strong></a></div>
         <div class="menu"><a href="apply.php"><strong>APPLY</strong></a></div>

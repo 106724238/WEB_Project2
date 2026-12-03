@@ -109,12 +109,22 @@ table, th, td {
 
 footer{
     border-top: 3px double black;
-    padding: 50px;
+    padding: 10px;
+    padding-left: 500px;
+
 }
 form {
-    padding: 50px;
-    
+    padding-top: 50px;
+    padding-left: 50px; 
+    padding-bottom: 20px;   
 }
 .manage {
     padding: 50px;
+}
+
+#wrong p {
+    color: red;
+    font-weight: bold;
+    font-size: 15px;
+    padding-left: 50px;
 }

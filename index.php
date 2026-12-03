@@ -112,7 +112,7 @@
 
         <div class="jobs">
             <h1 class="blue">Search for a Job</h1>
-            <form action="jobs.html" method="get">
+            <form action="jobs.php" method="get">
                 <label for="search">Job title or job code:</label>
                 <input type="text" id="search" name="search" class="search-input">
                 <input type="submit" value="Search">

@@ -10,10 +10,11 @@
         
         <input type="submit" value="Login">
     </form>
-
-    <?php 
-    if(isset($_GET['error'])) {
-        echo "Wrong username or password!</p>";
-    } 
-    ?>
+    <div id="wrong">
+        <?php 
+        if(isset($_GET['error'])) {
+            echo "<p>   Wrong username or password!</p>";
+        } 
+        ?>
+    </div>
 <?php include("footer.inc");?>
