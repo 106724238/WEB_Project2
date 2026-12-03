@@ -1,11 +1,11 @@
 -- phpMyAdmin SQL Dump
--- version 5.2.1
+-- version 5.2.3
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 07, 2026 at 05:12 AM
--- Server version: 10.4.32-MariaDB
--- PHP Version: 8.2.12
+-- Generation Time: Dec 03, 2026 at 02:15 PM
+-- Server version: 10.11.19-MariaDB
+-- PHP Version: 8.5.13
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -40,10 +40,10 @@ CREATE TABLE `about` (
 --
 
 INSERT INTO `about` (`member_id`, `student_id`, `full_name`, `project1_contribution`, `project2_contribution`) VALUES
-(1, '106234601', 'Vũ Nhật Minh\r\n', 'Wrote index page.', 'PHP includes and settings.'),
-(2, '106724238', 'Phùng Vương Nguyệt Linh', 'Wrote apply page.', 'EOI table and process_eoi.php.'),
-(3, '106722083', 'Nguyễn Duy Bảo Minh', 'Wrote enhancements page.', 'manage.php and login.'),
-(4, '105545344', 'Lê Sỹ An', 'Wrote jobs and about pages.', 'jobs.php, search, about.php.');
+(1, '000000001', 'Vũ Nhật Minh\r\n', 'Wrote index page.', 'PHP includes and settings.'),
+(2, '000000002', 'Phùng Vương Nguyệt Linh', 'Wrote apply page.', 'EOI table and process_eoi.php.'),
+(3, '000000003', 'Nguyễn Duy Bảo Minh', 'Wrote enhancements page.', 'manage.php and login.'),
+(4, '000000004', 'Lê Sỹ An', 'Wrote jobs and about pages.', 'jobs.php, search, about.php.');
 
 -- --------------------------------------------------------
 
@@ -91,6 +91,16 @@ CREATE TABLE `jobs` (
 --
 
 INSERT INTO `jobs` (`job_ref`, `title`, `description`, `salary_range`, `reports_to`, `responsibilities`, `essential_quals`, `preferable_quals`) VALUES
+('EDU01', 'Junior Web Developer', 'Help build and improve EdTech online education platforms.', '$60,000 - $75,000', 'Head of Technology', 'Develop website features; make pages responsive; work with designers.', 'Basic HTML and CSS', 'JavaScript or PHP'),
+('EDU02', 'Learning Content Assistant', 'Prepare clear learning materials for online courses.', '$55,000 - $65,000', 'Head of Education', 'Organise lesson content; check accuracy; work with educators.', 'Strong writing skills', 'Education background'),
+('EDU03', 'Digital Marketing Specialist', 'Promote EdTech learning tools and services.', '$60,000 - $75,000', 'Head of Marketing', 'Prepare campaigns; manage social media; review results.', 'Interest in digital marketing', 'Analytics experience'),
+('EDU04', 'Education Account Executive', 'Build relationships with schools and organisations.', '$65,000 - $80,000', 'Head of Sales', 'Talk with customers; explain products; keep follow-up notes.', 'Communication skills', 'Sales experience'),
+('EDU05', 'HR Coordinator', 'Support the people and processes of the team.', '$55,000 - $70,000', 'Head of HR', 'Organise interviews; maintain records; assist with onboarding.', 'Organisation skills', 'HR certificate'),
+('EDU06', 'Financial Analyst', 'Help EdTech understand and plan its finances.', '$65,000 - $80,000', 'Head of Finance', 'Review financial data; prepare reports; check accuracy.', 'Numeracy skills', 'Accounting degree'),
+('EDU07', 'Student Support Agent', 'Help students use the learning platform.', '$50,000 - $60,000', 'Head of Support', 'Answer questions; solve platform issues; escalate problems.', 'Patient communication', 'Customer service experience'),
+('EDU08', 'Education Platform Coordinator', 'Coordinate daily work of the learning platform.', '$60,000 - $72,000', 'Head of Operations', 'Coordinate updates; share progress; check tasks.', 'Time-management skills', 'Project coordination'),
+('EDU09', 'Learning Experience Researcher', 'Study how people use online learning tools.', '$65,000 - $80,000', 'Head of Research', 'Gather feedback; find patterns; share ideas.', 'Analysis skills', 'Research experience'),
+('EDU10', 'UI/UX Designer', 'Design clear experiences for students and educators.', '$65,000 - $85,000', 'Head of Design', 'Plan layouts; create mock-ups; improve accessibility.', 'Design portfolio', 'Figma experience'),
 ('NW102', 'Network Administrator', 'Maintain the company network.', '$65,000 - $80,000', 'IT Manager', 'Monitor network; manage security.', 'Networking certificate', 'Cloud experience'),
 ('WD101', 'Web Developer', 'Build and maintain company websites.', '$70,000 - $85,000', 'Head of IT', 'Develop pages; fix bugs; work with designers.', 'HTML, CSS, PHP, MySQL', 'JavaScript experience');
 
