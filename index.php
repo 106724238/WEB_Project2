@@ -104,7 +104,7 @@
 
                 <tr>
                     <td colspan="2">View all available positions</td>
-                    <td><a href="jobs.html">See Jobs</a></td>
+                    <td><a href="jobs.php">See Jobs</a></td>
                 </tr>
             </table>
         </section>
