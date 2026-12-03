@@ -55,6 +55,36 @@ nav {
   text-decoration: underline;
 }
 
+.header .ok nav .menu {
+  padding: 0 10px;
+  border-right: 1px solid #9db4c6;
+}
+
+.header .ok nav .menu:last-child {
+  border-right: 0;
+}
+
+.header .ok nav .menu a {
+  padding: 10px 16px;
+  color: #243247;
+  border-radius: 6px;
+}
+
+.header .ok nav .menu a:hover {
+  background: #dbeaf6;
+  text-decoration: none;
+}
+
+.header .ok nav .menu:first-child a {
+  color: #fff;
+  background: #176b87;
+}
+
+.header .ok nav .menu:first-child a:hover {
+  color: #fff;
+  background: #12566c;
+}
+
 /* Main content */
 main {
   width: min(100% - 40px, 1050px);

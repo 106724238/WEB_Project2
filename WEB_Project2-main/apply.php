@@ -1,3 +1,30 @@
+<?php
+require_once __DIR__ . "/settings.php";
+
+mysqli_report(MYSQLI_REPORT_OFF);
+$jobs = array();
+$jobs_error = "";
+$selected_jobref = isset($_GET["jobref"]) && is_string($_GET["jobref"])
+    ? $_GET["jobref"]
+    : "";
+
+$conn = mysqli_connect($host, $user, $pwd, $sql_db);
+if (!$conn) {
+    $jobs_error = "The job list is unavailable right now. Please try again later.";
+} else {
+    mysqli_set_charset($conn, "utf8mb4");
+    $result = mysqli_query($conn, "SELECT job_ref, title FROM jobs ORDER BY title");
+    if (!$result) {
+        $jobs_error = "The job list is unavailable right now. Please try again later.";
+    } else {
+        while ($job = mysqli_fetch_assoc($result)) {
+            $jobs[] = $job;
+        }
+        mysqli_free_result($result);
+    }
+    mysqli_close($conn);
+}
+?>
 <!-- AI used to generate logo of this page -->
 <!DOCTYPE html>
 <html lang="en">
@@ -27,9 +54,24 @@
         <form action="process_eoi.php" method="post" novalidate>
 
             <label for="jobref">Job Reference Number:</label>
-            <input type="text" id="jobref" name="jobref"
-                   value="<?php echo isset($_GET['jobref']) && is_string($_GET['jobref']) ? htmlspecialchars($_GET['jobref'], ENT_QUOTES, 'UTF-8') : ''; ?>"
-                   placeholder="Enter exactly 5 alphanumeric characters">
+            <select id="jobref" name="jobref" required>
+                <option value="">Select a job reference</option>
+                <?php foreach ($jobs as $job): ?>
+                    <?php
+                    $job_ref = htmlspecialchars($job["job_ref"], ENT_QUOTES, "UTF-8");
+                    $job_title = htmlspecialchars($job["title"], ENT_QUOTES, "UTF-8");
+                    $selected = $job["job_ref"] === $selected_jobref ? " selected" : "";
+                    ?>
+                    <option value="<?php echo $job_ref; ?>"<?php echo $selected; ?>>
+                        <?php echo $job_ref . " - " . $job_title; ?>
+                    </option>
+                <?php endforeach; ?>
+            </select>
+            <?php if ($jobs_error !== ""): ?>
+                <p role="alert"><?php echo htmlspecialchars($jobs_error, ENT_QUOTES, "UTF-8"); ?></p>
+            <?php elseif (count($jobs) === 0): ?>
+                <p>No jobs are currently available.</p>
+            <?php endif; ?>
             <br><br>
 
             <label for="firstname">First Name:</label>
