@@ -13,9 +13,9 @@ $result = mysqli_query($conn, $query);
 $user = mysqli_fetch_assoc($result);
 
 if ($user) {
-    // Đăng nhập thành công -> Lưu Session
-    $_SESSION['adminlogin'] = true;
-    $_SESSION['adminusername'] = $user['username'];
+    // Đăng nhập thành công -> Lưu Session (SỬA LẠI TÊN CHO KHỚP VỚI MANAGE.PHP)
+    $_SESSION['admin_logged_in'] = true;
+    $_SESSION['admin_username'] = $user['username'];
     
     // Chuyển hướng sang trang quản lý
     header("Location: manage.php");
