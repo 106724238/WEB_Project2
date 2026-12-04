@@ -17,11 +17,6 @@ body {
     
 }
 
-nav{
-    float: right;
-    padding-top: 20px;
-}
-
 .menu {
     display: inline-block;
     margin: 0;
@@ -94,7 +89,7 @@ table, th, td {
     margin: 15px;
     padding: 20px;
     font-style: italic;
-    background-image: url(images\fade.jpg);
+    background-image: url(../images/fade.jpg);
     background-repeat: repeat-x;
     width: 30%;
     box-shadow: 10px 10px 20px grey;
