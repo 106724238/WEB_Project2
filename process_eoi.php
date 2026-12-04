@@ -108,6 +108,7 @@ if (!preg_match("/^[0-9]{8,12}$/", $phone)) {
 
 // 6. Show the page
 include("header.inc");
+echo "</div></div>";
 echo "<link rel=\"stylesheet\" href=\"styles/eoi.css\">";
 echo "<main class=\"eoi-result\"><div class=\"eoi-card\">";
 
