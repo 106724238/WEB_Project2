@@ -13,7 +13,7 @@ if (!$conn) {
     $jobs_error = '';
 } else {
     mysqli_set_charset($conn, 'utf8mb4');
-    $result = mysqli_query($conn, 'SELECT job_ref, title FROM jobs ORDER BY title');
+    $result = mysqli_query($conn, 'SELECT job_ref, title FROM jobs ORDER BY job_ref');
     if (!$result) {
         $jobs_error = '';
     } else {
@@ -37,8 +37,6 @@ if (count($jobs) === 0 && $jobs_error === '') {
         ['job_ref' => 'EDU08', 'title' => 'Education Platform Coordinator'],
         ['job_ref' => 'EDU09', 'title' => 'Learning Experience Researcher'],
         ['job_ref' => 'EDU10', 'title' => 'UI/UX Designer'],
-        ['job_ref' => 'NW102', 'title' => 'Network Administrator'],
-        ['job_ref' => 'WD101', 'title' => 'Web Developer'],
     ];
 }
 ?>

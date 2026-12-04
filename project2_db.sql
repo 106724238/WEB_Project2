@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 03, 2026 at 03:04 PM
+-- Generation Time: Dec 04, 2026 at 03:31 AM
 -- Server version: 10.11.19-MariaDB
 -- PHP Version: 8.5.13
 
@@ -74,6 +74,13 @@ CREATE TABLE `eoi` (
   `status` enum('New','Current','Final') NOT NULL DEFAULT 'New'
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
+--
+-- Dumping data for table `eoi`
+--
+
+INSERT INTO `eoi` (`EOInumber`, `job_ref`, `first_name`, `last_name`, `dob`, `gender`, `street`, `suburb`, `state`, `postcode`, `email`, `phone`, `skills`, `other_skills`, `status`) VALUES
+(1, 'EDU01', 'Linh', 'Phung', '2008-04-09', 'Female', 'Dinh Cong', 'Hoang Mai', 'TAS', '0994', 'linh10@gmail.com', '0915792283', 'CSS,JavaScript', '', 'New');
+
 -- --------------------------------------------------------
 
 --
@@ -105,9 +112,7 @@ INSERT INTO `jobs` (`job_ref`, `title`, `description`, `salary_range`, `reports_
 ('EDU07', 'Student Support Agent', 'Help students use the learning platform.', '$50,000 - $60,000', 'Head of Support', 'Answer questions; solve platform issues; escalate problems.', 'Patient communication', 'Customer service experience'),
 ('EDU08', 'Education Platform Coordinator', 'Coordinate daily work of the learning platform.', '$60,000 - $72,000', 'Head of Operations', 'Coordinate updates; share progress; check tasks.', 'Time-management skills', 'Project coordination'),
 ('EDU09', 'Learning Experience Researcher', 'Study how people use online learning tools.', '$65,000 - $80,000', 'Head of Research', 'Gather feedback; find patterns; share ideas.', 'Analysis skills', 'Research experience'),
-('EDU10', 'UI/UX Designer', 'Design clear experiences for students and educators.', '$65,000 - $85,000', 'Head of Design', 'Plan layouts; create mock-ups; improve accessibility.', 'Design portfolio', 'Figma experience'),
-('NW102', 'Network Administrator', 'Maintain the company network.', '$65,000 - $80,000', 'IT Manager', 'Monitor network; manage security.', 'Networking certificate', 'Cloud experience'),
-('WD101', 'Web Developer', 'Build and maintain company websites.', '$70,000 - $85,000', 'Head of IT', 'Develop pages; fix bugs; work with designers.', 'HTML, CSS, PHP, MySQL', 'JavaScript experience');
+('EDU10', 'UI/UX Designer', 'Design clear experiences for students and educators.', '$65,000 - $85,000', 'Head of Design', 'Plan layouts; create mock-ups; improve accessibility.', 'Design portfolio', 'Figma experience');
 
 -- --------------------------------------------------------
 
@@ -173,7 +178,7 @@ ALTER TABLE `about`
 -- AUTO_INCREMENT for table `eoi`
 --
 ALTER TABLE `eoi`
-  MODIFY `EOInumber` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+  MODIFY `EOInumber` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 
 --
 -- AUTO_INCREMENT for table `users`
